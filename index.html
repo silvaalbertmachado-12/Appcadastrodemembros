@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Membros - Eclesiástico</title>
+    <style>
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #e9ecef; margin: 0; padding: 20px; }
+        .container { max-width: 950px; background: #ffffff; margin: auto; padding: 40px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+        
+        /* Cabeçalho da Instituição */
+        .instituicao-header { text-align: center; margin-bottom: 30px; border-bottom: 3px double #3498db; padding-bottom: 20px; }
+        .instituicao-nome { width: 80%; font-size: 1.8em; font-weight: bold; color: #2c3e50; border: none; border-bottom: 1px dashed #ccc; text-align: center; padding: 5px; outline: none; }
+        .instituicao-nome:focus { border-bottom: 1px solid #3498db; background-color: #fcfcfc; }
+
+        /* Estrutura Principal */
+        .header-cadastro { display: flex; gap: 30px; align-items: flex-start; margin-bottom: 30px; flex-wrap: wrap; }
+        
+        /* Espaço da Foto */
+        .foto-container { flex: 0 0 160px; text-align: center; }
+        #photo-preview { width: 160px; height: 190px; border: 2px dashed #cbd5e0; border-radius: 10px; background-color: #f8fafc; display: flex; align-items: center; justify-content: center; color: #a0aec0; overflow: hidden; margin-bottom: 12px; }
+        #photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .file-input-label { background-color: #3498db; color: white; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.3s; display: inline-block; font-weight: 500; }
+        .file-input-label:hover { background-color: #2980b9; transform: translateY(-1px); }
+        #membro-foto { display: none; }
+
+        /* Formulário */
+        .info-principal { flex: 1; min-width: 300px; }
+        h3 { margin: 0 0 15px 0; color: #4a5568; font-size: 1.4em; }
+        .section-title { font-size: 1.1em; color: #2980b9; margin-top: 30px; margin-bottom: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #edf2f7; padding-bottom: 5px; }
+        .form-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .field { display: flex; flex-direction: column; }
+        label { margin-bottom: 6px; font-weight: 600; color: #4a5568; font-size: 14px; }
+        input, select, textarea { padding: 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 15px; transition: border-color 0.2s; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); }
+        
+        .btn-save { background-color: #2ecc71; color: white; padding: 18px; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: bold; margin-top: 40px; width: 100%; transition: background 0.3s; }
+        .btn-save:hover { background-color: #27ae60; box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3); }
+
+        @media (max-width: 650px) {
+            .header-cadastro { justify-content: center; text-align: center; }
+            .instituicao-nome { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="instituicao-header">
+        <input type="text" class="instituicao-nome" placeholder="CLIQUE PARA DIGITAR O NOME DA IGREJA / INSTITUIÇÃO">
+        <p style="color: #7f8c8d; margin-top: 10px; font-size: 0.9em;">Ficha de Registro Individual de Membro</p>
+    </div>
+
+    <form id="cadastroMembro">
+        
+        <div class="header-cadastro">
+            <div class="foto-container">
+                <div id="photo-preview">
+                    <span>FOTO 3x4</span>
+                </div>
+                <label for="membro-foto" class="file-input-label">Carregar Foto</label>
+                <input type="file" id="membro-foto" accept="image/*">
+            </div>
+            
+            <div class="info-principal">
+                <div class="field">
+                    <label>Nome Completo do Membro</label>
+                    <input type="text" placeholder="Digite o nome completo" required style="font-size: 1.2em;">
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <div class="field">
+                        <label>CPF</label>
+                        <input type="text" placeholder="000.000.000-00">
+                    </div>
+                    <div class="field">
+                        <label>Telefone / WhatsApp</label>
+                        <input type="tel" placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Informações Pessoais</div>
+        <div class="form-group">
+            <div class="field">
+                <label>Data de Nascimento</label>
+                <input type="date">
+            </div>
+            <div class="field">
+                <label>RG</label>
+                <input type="text" placeholder="Nº do Documento">
+            </div>
+            <div class="field">
+                <label>Estado Civil</label>
+                <select>
+                    <option value="">Selecione...</option>
+                    <option value="solteiro">Solteiro(a)</option>
+                    <option value="casado">Casado(a)</option>
+                    <option value="viuvo">Viúvo(a)</option>
+                    <option value="divorciado">Divorciado(a)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Nome do Cônjuge (se casado)</label>
+                <input type="text" placeholder="Nome do parceiro(a)">
+            </div>
+        </div>
+
+        <div class="section-title">Dados Eclesiásticos</div>
+        <div class="form-group">
+            <div class="field">
+                <label>Data de Batismo nas Águas</label>
+                <input type="date">
+            </div>
+            <div class="field">
+                <label>Data de Admissão</label>
+                <input type="date">
+            </div>
+            <div class="field">
+                <label>Forma de Admissão</label>
+                <select>
+                    <option value="batismo">Batismo</option>
+                    <option value="carta">Carta de Mudança</option>
+                    <option value="aclamacao">Aclamação</option>
+                    <option value="reconciliacao">Reconciliação</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Cargo / Função</label>
+                <input type="text" placeholder="Ex: Pastor, Diácono, Membro">
+            </div>
+        </div>
+
+        <div class="section-title">Documentos e Observações</div>
+        <div class="form-group">
+            <div class="field">
+                <label>Upload de Documento (WhatsApp/PDF)</label>
+                <input type="file" accept="image/*,.pdf">
+            </div>
+            <div class="field" style="grid-column: span 2;">
+                <label>Observações Importantes</label>
+                <textarea rows="3" placeholder="Histórico de saúde, endereços anteriores ou observações da secretaria..."></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-save">FINALIZAR E SALVAR REGISTRO</button>
+    </form>
+</div>
+
+<script>
+    // Script para visualização imediata da foto
+    const fotoInput = document.getElementById('membro-foto');
+    const photoPreview = document.getElementById('photo-preview');
+
+    fotoInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.addEventListener('load', function() {
+                photoPreview.innerHTML = `<img src="${this.result}">`;
+            });
+            reader.readAsDataURL(file);
+        }
+    });
+
+    document.getElementById('cadastroMembro').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Cadastro realizado com sucesso na interface! Para armazenamento permanente, conecte a um banco de dados ou planilha.');
+    });
+</script>
+
+</body>
+</html>
